@@ -121,6 +121,24 @@ export default function App() {
         {/* ================= Projects ================= */}
         <Section id="projects" title={t("nav.projects")}>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            
+            {/* My current Portfolio */}
+            <ProjectCard
+              title="My current portfolio"
+              desc="My personal portfolio featuring selected projects, skills, experience, multilingual content, and light and dark themes."
+              stack={[
+                "React",
+                "TypeScript",
+                "Vite",
+                "Tailwind CSS",
+                "i18next",
+                "Cloudflare Turnstile",
+              ]}
+              // live="https://khambazarov.dev/"
+              repo="https://github.com/Khambazarov/homepage/"
+              status="live"
+            />
+
             {/* Realtime Chat App */}
             <ProjectCard
               title="Realtime Chat App"
@@ -143,40 +161,23 @@ export default function App() {
               status="live"
             />
 
-            {/* My current Portfolio */}
-            <ProjectCard
-              title="My current portfolio"
-              desc="My personal portfolio featuring selected projects, skills, experience, multilingual content, and light and dark themes."
-              stack={[
-                "React",
-                "TypeScript",
-                "Vite",
-                "Tailwind CSS",
-                "i18next",
-                "Cloudflare Turnstile",
-              ]}
-              live="https://khambazarov.dev/"
-              repo="https://github.com/Khambazarov/homepage/"
-              status="live"
-            />
-
             {/* Fensterputzer A&G */}
             <ProjectCard
               title="Fensterputzer A&G"
               desc="Website for a local window cleaning business."
               stack={["Astro", "Tailwind CSS", "Vite"]}
-              live="https://fensterputzer.netlify.app/"
+              live="https://fensterputzer-badalov.de/"
               repo="https://github.com/Khambazarov/fensterputzer/"
               status="live"
             />
 
-            {/* Randomizer App */}
+            {/* Robohash App */}
             <ProjectCard
-              title="Randomizer App"
-              desc="Generate random groups and make decisions."
-              stack={["ReactJS", "CSS", "Vite"]}
-              live="https://randomizer.khambazarov.dev/"
-              repo="https://github.com/Khambazarov/random-generator/"
+              title="Robohash App"
+              desc="Generate random robohash."
+              stack={["ReactJS", "Astro", "CSS", "Vite"]}
+              live="https://robohash.khambazarov.dev/"
+              repo="https://github.com/Khambazarov/robohash"
               status="live"
             />
 
