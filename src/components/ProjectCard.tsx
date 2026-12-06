@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 /* --------------------------------- Types --------------------------------- */
 
@@ -21,6 +22,7 @@ export const ProjectCard = React.memo(function ProjectCard({
   repo,
   status = "live",
 }: ProjectCardProps) {
+  const { t } = useTranslation();
   const isWip = status === "wip";
 
   // Live nur klickbar, wenn NICHT WIP und Link vorhanden
@@ -28,7 +30,7 @@ export const ProjectCard = React.memo(function ProjectCard({
   const repoEnabled = Boolean(repo);
 
   const titleId = `project-${slugify(title)}`;
-  const disabledReason = isWip ? "Work in progress" : "Not available";
+  const disabledReason = t(isWip ? "projectCard.inProgress" : "projectCard.notAvailable");
 
   return (
     <article
@@ -41,13 +43,13 @@ export const ProjectCard = React.memo(function ProjectCard({
       aria-labelledby={titleId}
       data-status={status}
     >
-      {/* Status-Badge schwebend oben rechts (kleiner als Titelzeile) */}
-      <div className="absolute top-3 right-3">
+      {/* Eigene Zeile verhindert Überlappungen bei längeren Übersetzungen. */}
+      <div className="mb-2 flex justify-end">
         <StatusBadge isWip={isWip} />
       </div>
 
       {/* Header */}
-      <header className="pr-16">
+      <header>
         <h3 id={titleId} className="text-xl font-semibold leading-tight">
           {title}
         </h3>
@@ -69,16 +71,16 @@ export const ProjectCard = React.memo(function ProjectCard({
             href={live}
             target="_blank"
             rel="noreferrer noopener"
-            title="Open live demo in new tab"
+            title={t("projectCard.openLive")}
           >
             <span className="inline-flex items-center gap-1">
-              Live
+              {t("projectCard.live")}
               <ArrowRightIcon className="transition-transform group-hover:translate-x-1.5 motion-reduce:transform-none" />
             </span>
-            <span className="sr-only"> (opens in new tab)</span>
+            <span className="sr-only"> {t("projectCard.opensInNewTab")}</span>
           </a>
         ) : (
-          <ButtonDisabled label="Live" reason={disabledReason} />
+          <ButtonDisabled label={t("projectCard.live")} reason={disabledReason} />
         )}
 
         {/* GitHub */}
@@ -88,16 +90,16 @@ export const ProjectCard = React.memo(function ProjectCard({
             href={repo}
             target="_blank"
             rel="noreferrer noopener"
-            title="Open GitHub repository in new tab"
+            title={t("projectCard.openRepo")}
           >
             <span className="inline-flex items-center gap-1">
-              GitHub
+              {t("projectCard.github")}
               <ArrowRightIcon className="transition-transform group-hover:translate-x-1.5 motion-reduce:transform-none" />
             </span>
-            <span className="sr-only"> (opens in new tab)</span>
+            <span className="sr-only"> {t("projectCard.opensInNewTab")}</span>
           </a>
         ) : (
-          <ButtonDisabled label="GitHub" reason={disabledReason} />
+          <ButtonDisabled label={t("projectCard.github")} reason={t("projectCard.notAvailable")} />
         )}
       </div>
     </article>
@@ -107,29 +109,30 @@ export const ProjectCard = React.memo(function ProjectCard({
 /* ------------------------------ Subcomponents ----------------------------- */
 
 function StatusBadge({ isWip }: { isWip: boolean }) {
+  const { t } = useTranslation();
   if (!isWip) {
     return (
       <span
         className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium text-gray-700 dark:text-gray-200 bg-white/70 dark:bg-neutral-900/70 backdrop-blur"
-        aria-label="Status: Live"
-        title="Status: Live"
+        aria-label={t("projectCard.statusLive")}
+        title={t("projectCard.statusLive")}
       >
         <span className="h-1.5 w-1.5 rounded-full bg-green-500" aria-hidden />
-        Live
+        {t("projectCard.live")}
       </span>
     );
   }
   return (
     <span
       className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium text-gray-700 dark:text-gray-200 bg-white/70 dark:bg-neutral-900/70 backdrop-blur"
-      aria-label="Status: Work in progress"
-      title="Status: Work in progress"
+      aria-label={t("projectCard.statusInProgress")}
+      title={t("projectCard.statusInProgress")}
     >
       <span
         className="h-1.5 w-1.5 rounded-full bg-amber-500 animate-pulse motion-reduce:animate-none"
         aria-hidden
       />
-      In Progress
+      {t("projectCard.inProgress")}
     </span>
   );
 }
@@ -145,6 +148,7 @@ function TechBadges({
   defaultVisible?: number;
 }) {
 
+  const { t } = useTranslation();
   const [expanded, setExpanded] = useState(false);
 
   const { visible, hidden } = useMemo(() => {
@@ -172,9 +176,10 @@ function TechBadges({
           type="button"
           onClick={() => setExpanded(true)}
           className="rounded-md border px-2 py-0.5 text-xs text-gray-700 dark:text-gray-200 underline-offset-2 hover:underline"
-          aria-label={`Show ${hidden.length} more technologies`}
+          aria-label={t("projectCard.showMore", { count: hidden.length })}
+          aria-expanded={false}
         >
-          +{hidden.length} more
+          {t("projectCard.more", { count: hidden.length })}
         </button>
       )}
       {expanded && items.length > defaultVisible && (
@@ -182,9 +187,10 @@ function TechBadges({
           type="button"
           onClick={() => setExpanded(false)}
           className="rounded-md border px-2 py-0.5 text-xs text-gray-700 dark:text-gray-200 underline-offset-2 hover:underline"
-          aria-label="Show fewer technologies"
+          aria-label={t("projectCard.showLess")}
+          aria-expanded={true}
         >
-          − show less
+          {t("projectCard.less")}
         </button>
       )}
     </div>

@@ -66,9 +66,11 @@ export default function App() {
       skills: t("nav.skills"),
       contact: t("nav.contact"),
     };
-    const base = "Renat Khambazarov — Portfolio";
+    const base = t("site.title");
     document.title =
-      activeId && map[activeId] ? `${map[activeId]} — ${base}` : base;
+      activeId && map[activeId]
+        ? t("site.sectionTitle", { section: map[activeId], siteTitle: base })
+        : base;
 
     // Optional: Hash in URL pflegen, ohne Scroll-Jump
     // if (activeId) history.replaceState(null, "", `#${activeId}`);
@@ -124,8 +126,8 @@ export default function App() {
             
             {/* My current Portfolio */}
             <ProjectCard
-              title="My current portfolio"
-              desc="My personal portfolio featuring selected projects, skills, experience, multilingual content, and light and dark themes."
+              title={t("projects.portfolio.title")}
+              desc={t("projects.portfolio.description")}
               stack={[
                 "React",
                 "TypeScript",
@@ -141,8 +143,8 @@ export default function App() {
 
             {/* Realtime Chat App */}
             <ProjectCard
-              title="Realtime Chat App"
-              desc="Full-stack chat with auth, sessions, and websockets."
+              title={t("projects.chat.title")}
+              desc={t("projects.chat.description")}
               stack={[
                 "React",
                 "JavaScript (ES6+)",
@@ -163,8 +165,8 @@ export default function App() {
 
             {/* Fensterputzer A&G */}
             <ProjectCard
-              title="Fensterputzer A&G"
-              desc="Website for a local window cleaning business."
+              title={t("projects.windowCleaning.title")}
+              desc={t("projects.windowCleaning.description")}
               stack={["Astro", "Tailwind CSS", "Vite"]}
               live="https://fensterputzer-badalov.de/"
               repo="https://github.com/Khambazarov/fensterputzer/"
@@ -173,8 +175,8 @@ export default function App() {
 
             {/* Robohash App */}
             <ProjectCard
-              title="Robohash App"
-              desc="Generate random robohash."
+              title={t("projects.robohash.title")}
+              desc={t("projects.robohash.description")}
               stack={["ReactJS", "Astro", "CSS", "Vite"]}
               live="https://robohash.khambazarov.dev/"
               repo="https://github.com/Khambazarov/robohash"
@@ -183,8 +185,8 @@ export default function App() {
 
             {/* Weather App */}
             <ProjectCard
-              title="Weather App"
-              desc="Clean UI for current weather and forecast."
+              title={t("projects.weather.title")}
+              desc={t("projects.weather.description")}
               stack={["ReactTS", "CSS", "OpenWeather API"]}
               live="https://weather.khambazarov.dev/"
               repo="https://github.com/Khambazarov/weather-ts/"
@@ -193,8 +195,8 @@ export default function App() {
 
             {/* Task Manager App */}
             <ProjectCard
-              title="Task Manager App"
-              desc="Simple to-do app with task management features."
+              title={t("projects.taskManager.title")}
+              desc={t("projects.taskManager.description")}
               stack={["ReactJS", "Material-UI", "SCSS"]}
               live="https://todo.khambazarov.dev/"
               repo="https://github.com/Khambazarov/todo/"
@@ -237,19 +239,20 @@ export default function App() {
       <footer className="mt-16 border-t">
         <div className="container-max py-8 text-sm text-gray-500 dark:text-gray-400">
           <div className="flex flex-col md:flex-row items-start md:items-center gap-4 md:gap-6 w-full">
-            <span>© {new Date().getFullYear()} Khambazarov</span>
+            <span>{t("footer.copyright", { year: new Date().getFullYear() })}</span>
 
             {/* Legal + Social as icon buttons */}
             <div
               className="md:ml-auto flex items-center gap-2"
-              aria-label="Links"
+              role="group"
+              aria-label={t("footer.links")}
             >
               {/* Impressum */}
               <a
                 href="/impressum.html"
                 className="inline-flex h-9 w-9 items-center justify-center rounded-xl border hover:bg-gray-50 dark:hover:bg-neutral-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-400 dark:focus:ring-gray-600 transition"
-                aria-label="Impressum"
-                title="Impressum"
+                aria-label={t("footer.imprint")}
+                title={t("footer.imprint")}
               >
                 <svg
                   width="18"
@@ -260,15 +263,15 @@ export default function App() {
                 >
                   <path d="M14 2H6a2 2 0 0 0-2 2v16c0 1.1.9 2 2 2h12a2 2 0 0 0 2-2V8l-6-6zM14 3.5 18.5 8H14V3.5zM8 11h8v1.5H8V11zm0 4h8v1.5H8V15z" />
                 </svg>
-                <span className="sr-only">Impressum</span>
+                <span className="sr-only">{t("footer.imprint")}</span>
               </a>
 
               {/* Datenschutz */}
               <a
                 href="/privacy.html"
                 className="inline-flex h-9 w-9 items-center justify-center rounded-xl border hover:bg-gray-50 dark:hover:bg-neutral-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-400 dark:focus:ring-gray-600 transition"
-                aria-label="Datenschutz"
-                title="Datenschutz"
+                aria-label={t("footer.privacy")}
+                title={t("footer.privacy")}
               >
                 <svg
                   width="18"
@@ -279,7 +282,7 @@ export default function App() {
                 >
                   <path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3zm0 2.1 6 2.2v4.7c0 4-2.7 8-6 9.2-3.3-1.2-6-5.2-6-9.2V6.3l6-2.2zM11 7h2v5h-2V7zm0 6h2v2h-2v-2z" />
                 </svg>
-                <span className="sr-only">Datenschutz</span>
+                <span className="sr-only">{t("footer.privacy")}</span>
               </a>
 
               {/* GitHub */}
@@ -288,8 +291,8 @@ export default function App() {
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex h-9 w-9 items-center justify-center rounded-xl border hover:bg-gray-50 dark:hover:bg-neutral-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-400 dark:focus:ring-gray-600 transition"
-                aria-label="GitHub"
-                title="GitHub"
+                aria-label={t("footer.github")}
+                title={t("footer.github")}
               >
                 <svg
                   width="18"
@@ -300,7 +303,7 @@ export default function App() {
                 >
                   <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.19-3.37-1.19-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.6.07-.6 1 .07 1.53 1.04 1.53 1.04.9 1.53 2.36 1.09 2.93.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.93 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 6.8c.85 0 1.7.12 2.5.34 1.9-1.29 2.74-1.02 2.74-1.02 .55 1.37.21 2.39.1 2.64.64.7 1.03 1.6 1.03 2.68 0 3.83-2.34 4.67-4.57 4.92.36.31.68.92.68 1.86v2.76c0 .27.18.58.69.48A10 10 0 0 0 12 2z" />
                 </svg>
-                <span className="sr-only">GitHub</span>
+                <span className="sr-only">{t("footer.github")}</span>
               </a>
 
               {/* LinkedIn */}
@@ -309,8 +312,8 @@ export default function App() {
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex h-9 w-9 items-center justify-center rounded-xl border hover:bg-gray-50 dark:hover:bg-neutral-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-400 dark:focus:ring-blue-600 transition"
-                aria-label="LinkedIn"
-                title="LinkedIn"
+                aria-label={t("footer.linkedin")}
+                title={t("footer.linkedin")}
               >
                 <svg
                   width="18"
@@ -321,15 +324,15 @@ export default function App() {
                 >
                   <path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8.5h4V23h-4V8.5zM8 8.5h3.8v2h.05c.53-1 1.84-2.05 3.78-2.05 4.04 0 4.79 2.66 4.79 6.12V23h-4v-5.9c0-1.41-.02-3.23-1.97-3.23-1.98 0-2.28 1.54-2.28 3.13V23H8V8.5z" />
                 </svg>
-                <span className="sr-only">LinkedIn</span>
+                <span className="sr-only">{t("footer.linkedin")}</span>
               </a>
 
               {/* E-Mail */}
               <a
                 href="mailto:contact@khambazarov.dev"
                 className="inline-flex h-9 w-9 items-center justify-center rounded-xl border hover:bg-gray-50 dark:hover:bg-neutral-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-400 dark:focus:ring-emerald-600 transition"
-                aria-label="Email"
-                title="Email"
+                aria-label={t("footer.email")}
+                title={t("footer.email")}
               >
                 <svg
                   width="18"
@@ -340,7 +343,7 @@ export default function App() {
                 >
                   <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5L4 8V6l8 5 8-5v2z" />
                 </svg>
-                <span className="sr-only">Email</span>
+                <span className="sr-only">{t("footer.email")}</span>
               </a>
             </div>
           </div>

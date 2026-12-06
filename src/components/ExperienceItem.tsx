@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 type Props = {
   role: string;
@@ -20,6 +21,7 @@ export function ExperienceItem({
   location,
   maxBulletsMobile = 1,
 }: Props) {
+  const { t } = useTranslation();
   const titleId = `exp-${slugify(`${role}-${company}-${period}`)}`;
 
   // Mobile-Erkennung für das Collapsing der Bullets
@@ -36,14 +38,14 @@ export function ExperienceItem({
 
   const visibleBullets =
     isMobile && !expanded ? bullets.slice(0, maxBulletsMobile) : bullets;
-  const hasHidden = isMobile && bullets.length > visibleBullets.length;
+  const canToggle = isMobile && bullets.length > maxBulletsMobile;
 
   return (
     <article
       className="
         rounded-2xl border p-4 md:p-5 shadow-sm bg-white dark:bg-neutral-900
         transition-[transform,box-shadow] duration-200 ease-out
-        hover:-translate-y-0.5 hover:shadow-md motion-reduce:transition-none
+        motion-reduce:transition-none
       "
       aria-labelledby={titleId}
     >
@@ -63,7 +65,7 @@ export function ExperienceItem({
             target="_blank"
             rel="noreferrer noopener"
             className="text-sm text-gray-800 dark:text-gray-200 underline-offset-2 hover:underline"
-            title={`Open ${company} site in new tab`}
+            title={t("experience.openCompanySite", { company })}
           >
             {company}
           </a>
@@ -88,6 +90,7 @@ export function ExperienceItem({
       {bullets.length > 0 && (
         <>
           <ul
+            id={`${titleId}-more`}
             role="list"
             className="mt-3 md:mt-3.5 space-y-1.5 md:space-y-2 text-sm md:text-[0.95rem] text-gray-700 dark:text-gray-300"
           >
@@ -98,7 +101,7 @@ export function ExperienceItem({
             ))}
           </ul>
 
-          {hasHidden && (
+          {canToggle && (
             <div className="mt-2">
               <button
                 type="button"
@@ -108,8 +111,10 @@ export function ExperienceItem({
                 aria-controls={`${titleId}-more`}
               >
                 {expanded
-                  ? "Show less"
-                  : `Show ${bullets.length - visibleBullets.length} more`}
+                  ? t("experience.showLess")
+                  : t("experience.showMore", {
+                      count: bullets.length - visibleBullets.length,
+                    })}
                 <ChevronDown
                   className={expanded ? "rotate-180 transition" : "transition"}
                 />

@@ -7,45 +7,48 @@ const resources = {
     common: {
       skipToContent: "Zum Inhalt springen",
       nav: {
-        home: "Start",
+        home: "Startseite",
         about: "Über mich",
         projects: "Projekte",
         experience: "Erfahrung",
-        skills: "Skills",
+        skills: "Kompetenzen",
         contact: "Kontakt",
       },
       hero: {
         title: "Hallo, ich bin Renat.",
         subtitle:
-          "Web & Software Entwickler (MERN). Ich baue moderne, zugängliche UIs und skalierbare Services.",
+          "Web- und Softwareentwickler mit Schwerpunkt auf dem MERN-Stack. Ich entwickle moderne, zugängliche Benutzeroberflächen und skalierbare Dienste.",
         ctaProjects: "Projekte ansehen",
-        ctaContact: "Kontakt",
+        ctaContact: "Kontakt aufnehmen",
       },
       about: {
         intro:
-          "Ich entwickle moderne, zugängliche Frontends mit React/TypeScript und solide Backends mit Node.js/Express. Fokus: saubere Architektur, Performance und pragmatische DX.",
-        cta: "Aktuell offen für spannende Projekte und Chancen.",
+          "Ich entwickle moderne, zugängliche Frontends mit React und TypeScript sowie zuverlässige Backends mit Node.js und Express. Dabei lege ich Wert auf eine klare Architektur, hohe Performance und effiziente Entwicklungsabläufe.",
+        cta: "Ich bin offen für neue Projekte und berufliche Möglichkeiten.",
         languagesLine:
-          "Sprachen: Englisch (C1, DCI-Zertifikat), Deutsch (C2, Muttersprache), Russisch (C2, Muttersprache), Tscherkessisch (C2, Muttersprache).",
+          "Ich spreche Englisch, Deutsch, Russisch und Tscherkessisch.",
       },
       experience: {
+        showMore: "+{{count}} mehr",
+        showLess: "Weniger anzeigen",
+        openCompanySite: "Website von {{company}} in einem neuen Tab öffnen",
         items: [
           {
-            role: "Tutor / Web & Software Developer",
+            role: "Tutor / Web- und Softwareentwickler",
             company: "DCI — Digital Career Institute",
             period: "2024 — heute",
             bullets: [
-              "Studierende durch MERN-Projekte geführt (React, Node, Express, MongoDB).",
-              "Code-Reviews, Debugging-Sessions, Best Practices & Accessibility.",
+              "Begleitung von Teilnehmenden bei Projekten mit dem MERN-Stack (MongoDB, Express, React und Node.js).",
+              "Durchführung von Code-Reviews und gemeinsamen Debugging-Sitzungen sowie Vermittlung bewährter Entwicklungsmethoden und Grundlagen der Barrierefreiheit.",
             ],
           },
           {
-            role: "Full-Stack Developer (Freelance)",
+            role: "Freiberuflicher Full-Stack-Entwickler",
             company: "Selbstständig",
             period: "2022 — heute",
             bullets: [
-              "Kleine Apps & Websites mit React, TypeScript und Node ausgeliefert.",
-              "CI/CD, Hosting sowie Domain/DNS für Kunden aufgesetzt.",
+              "Entwicklung und Bereitstellung kleiner Anwendungen und Websites mit React, TypeScript und Node.js.",
+              "Einrichtung von CI/CD-Pipelines, Hosting, Domains und DNS für Kundenprojekte.",
             ],
           },
         ],
@@ -64,61 +67,117 @@ const resources = {
           },
           {
             name: "Backend",
-            items: ["Node.js", "Express", "REST APIs", "Socket.io"],
+            items: ["Node.js", "Express", "REST-APIs", "Socket.IO"],
           },
           {
-            name: "Data & Infra",
+            name: "Daten und Infrastruktur",
             items: ["MongoDB", "Mongoose", "Linux", "Git/GitHub", "CI/CD"],
           },
           {
-            name: "Serverless/Hosting",
+            name: "Serverless und Hosting",
             items: ["Netlify", "Vercel", "Heroku", "Render", "DigitalOcean"],
           },
           {
-            name: "Soft Skills",
-            items: ["Code Reviews", "Mentoring", "A11y/UX", "Agile"],
+            name: "Methoden und Zusammenarbeit",
+            items: ["Code-Reviews", "Mentoring", "Barrierefreiheit und UX", "Agile Arbeitsweisen"],
           },
           {
             name: "Sprachen",
             items: [
               "Englisch — C1 (DCI-Zertifikat)",
-              "Deutsch — C2 (Muttersprache)",
-              "Russisch — C2 (Muttersprache)",
-              "Tscherkessisch — C2 (Muttersprache)",
+              "Deutsch — Muttersprachliches Niveau",
+              "Russisch — Muttersprachliches Niveau",
+              "Tscherkessisch — Muttersprache",
             ],
           },
         ],
       },
       contact: {
         labels: {
-          company: "Firma (optional)",
+          company: "Unternehmen (optional)",
           name: "Name",
           email: "E-Mail",
           message: "Nachricht",
         },
         placeholders: {
-          company: "Deine Firma",
+          company: "Dein Unternehmen",
           name: "Dein Name",
-          email: "Deine E-Mail",
+          email: "Deine E-Mail-Adresse",
           message: "Deine Nachricht",
         },
         actions: {
-          send: "Senden",
-          sending: "Senden…",
-          preferEmail: "Lieber E-Mail?",
+          send: "Nachricht senden",
+          sending: "Wird gesendet…",
+          preferEmail: "Oder lieber direkt per E-Mail?",
         },
         status: {
-          success: "Danke! Ich melde mich zeitnah.",
+          success: "Vielen Dank für deine Nachricht! Ich melde mich in Kürze bei dir.",
           error:
-            "Hoppla, da ist etwas schiefgelaufen. Bitte Captcha prüfen und erneut versuchen oder kontaktiere mich direkt per E-Mail.",
+            "Deine Nachricht konnte nicht gesendet werden. Bitte versuche es erneut oder kontaktiere mich direkt per E-Mail.",
         },
         a11y: {
           formLabel: "Kontaktformular",
           turnstileNote:
-            "Dieses Formular wird von Cloudflare Turnstile gegen Spam geschützt.",
+            "Dieses Formular wird durch Cloudflare Turnstile vor Spam geschützt.",
         },
       },
-      footer: { imprint: "Impressum", privacy: "Datenschutz" },
+      projectCard: {
+        live: "Live",
+        github: "GitHub",
+        inProgress: "In Arbeit",
+        notAvailable: "Nicht verfügbar",
+        statusLive: "Status: Live",
+        statusInProgress: "Status: In Arbeit",
+        openLive: "Live-Demo in einem neuen Tab öffnen",
+        openRepo: "GitHub-Repository in einem neuen Tab öffnen",
+        opensInNewTab: "(öffnet in einem neuen Tab)",
+        more: "+{{count}} mehr",
+        showMore_one: "{{count}} weitere Technologie anzeigen",
+        showMore_other: "{{count}} weitere Technologien anzeigen",
+        less: "− weniger",
+        showLess: "Weniger Technologien anzeigen",
+      },
+      projects: {
+        portfolio: {
+          title: "Mein Portfolio",
+          description:
+            "Mein persönliches Portfolio mit ausgewählten Projekten, Kompetenzen und Berufserfahrung – auf Deutsch und Englisch sowie mit hellem und dunklem Design.",
+        },
+        chat: {
+          title: "Echtzeit-Chat",
+          description:
+            "Full-Stack-Chat-Anwendung mit Authentifizierung, Sitzungsverwaltung und Echtzeitkommunikation über WebSockets.",
+        },
+        windowCleaning: {
+          title: "Fensterputzer A&G",
+          description: "Website für ein lokales Fensterreinigungsunternehmen.",
+        },
+        robohash: {
+          title: "Robohash-Generator",
+          description: "Eine Anwendung zum Generieren zufälliger Roboter-Avatare mit Robohash.",
+        },
+        weather: {
+          title: "Wetter-App",
+          description: "Aktuelles Wetter und Wettervorhersagen in einer übersichtlichen Benutzeroberfläche.",
+        },
+        taskManager: {
+          title: "Aufgabenplaner",
+          description: "Eine einfache To-do-App zum Organisieren und Verwalten von Aufgaben.",
+        },
+      },
+      site: {
+        title: "Renat Khambazarov — Portfolio",
+        sectionTitle: "{{section}} — {{siteTitle}}",
+      },
+      footer: {
+        imprint: "Impressum",
+        privacy: "Datenschutz",
+        links: "Rechtliche Hinweise und Kontaktmöglichkeiten",
+        github: "GitHub",
+        linkedin: "LinkedIn",
+        email: "E-Mail",
+        copyright: "© {{year}} Khambazarov",
+      },
     },
   },
   en: {
@@ -126,7 +185,7 @@ const resources = {
       skipToContent: "Skip to content",
       nav: {
         home: "Home",
-        about: "About",
+        about: "About me",
         projects: "Projects",
         experience: "Experience",
         skills: "Skills",
@@ -135,35 +194,38 @@ const resources = {
       hero: {
         title: "Hello, I’m Renat.",
         subtitle:
-          "Web & Software Developer (MERN). I build modern, accessible UIs and scalable services.",
-        ctaProjects: "View Projects",
-        ctaContact: "Contact",
+          "Web and software developer specializing in the MERN stack. I build modern, accessible interfaces and scalable services.",
+        ctaProjects: "View projects",
+        ctaContact: "Get in touch",
       },
       about: {
         intro:
-          "I build modern, accessible frontends with React/TypeScript and solid backends with Node.js/Express. Focus: clean architecture, performance, and pragmatic DX.",
-        cta: "Currently open to exciting projects and opportunities.",
+          "I build modern, accessible frontends with React and TypeScript, backed by reliable services built with Node.js and Express. My focus is on clean architecture, performance, and efficient development workflows.",
+        cta: "I’m open to new projects and career opportunities.",
         languagesLine:
-          "Languages: English (C1, DCI certificate), German (C2, native), Russian (C2, native), Circassian (C2, native).",
+          "I speak English, German, Russian, and Circassian.",
       },
       experience: {
+        showMore: "+{{count}} more",
+        showLess: "Show less",
+        openCompanySite: "Open the {{company}} website in a new tab",
         items: [
           {
-            role: "Tutor / Web & Software Developer",
+            role: "Tutor / Web and software developer",
             company: "DCI — Digital Career Institute",
             period: "2024 — present",
             bullets: [
-              "Guided students through MERN stack projects (React, Node, Express, MongoDB).",
-              "Code reviews, debugging sessions, best practices, and accessibility.",
+              "Guide students through projects using the MERN stack (MongoDB, Express, React, and Node.js).",
+              "Conduct code reviews and collaborative debugging sessions, and teach development best practices and accessibility fundamentals.",
             ],
           },
           {
-            role: "Full-Stack Developer (Freelance)",
+            role: "Freelance full-stack developer",
             company: "Self-employed",
             period: "2022 — present",
             bullets: [
-              "Delivered small apps and websites with React, TypeScript and Node.",
-              "Set up CI/CD, hosting, and domain/DNS for clients.",
+              "Build and deploy small applications and websites using React, TypeScript, and Node.js.",
+              "Set up CI/CD pipelines, hosting, domains, and DNS for client projects.",
             ],
           },
         ],
@@ -182,27 +244,27 @@ const resources = {
           },
           {
             name: "Backend",
-            items: ["Node.js", "Express", "REST APIs", "Socket.io"],
+            items: ["Node.js", "Express", "REST APIs", "Socket.IO"],
           },
           {
-            name: "Data & Infra",
+            name: "Data and infrastructure",
             items: ["MongoDB", "Mongoose", "Linux", "Git/GitHub", "CI/CD"],
           },
           {
-            name: "Serverless/Hosting",
+            name: "Serverless and hosting",
             items: ["Netlify", "Vercel", "Heroku", "Render", "DigitalOcean"],
           },
           {
-            name: "Soft skills",
-            items: ["Code reviews", "Mentoring", "A11y/UX", "Agile"],
+            name: "Practices and collaboration",
+            items: ["Code reviews", "Mentoring", "Accessibility and UX", "Agile practices"],
           },
           {
             name: "Languages",
             items: [
               "English — C1 (DCI certificate)",
-              "German — C2 (native)",
-              "Russian — C2 (native)",
-              "Circassian — C2 (native)",
+              "German — Native-level proficiency",
+              "Russian — Native-level proficiency",
+              "Circassian — Native language",
             ],
           },
         ],
@@ -217,18 +279,18 @@ const resources = {
         placeholders: {
           company: "Your company",
           name: "Your name",
-          email: "Your email",
+          email: "Your email address",
           message: "Your message",
         },
         actions: {
-          send: "Send",
+          send: "Send message",
           sending: "Sending…",
-          preferEmail: "Prefer email?",
+          preferEmail: "Or prefer email?",
         },
         status: {
-          success: "Thanks! I’ll get back to you soon.",
+          success: "Thanks for your message! I’ll get back to you soon.",
           error:
-            "Oops, something went wrong. Please try again later or contact me directly via email.",
+            "Your message could not be sent. Please try again or email me directly.",
         },
         a11y: {
           formLabel: "Contact form",
@@ -236,7 +298,63 @@ const resources = {
             "This form is protected by Cloudflare Turnstile to prevent spam.",
         },
       },
-      footer: { imprint: "Imprint", privacy: "Privacy" },
+      projects: {
+        portfolio: {
+          title: "My portfolio",
+          description:
+            "My personal portfolio showcasing selected projects, skills, and experience, with content in English and German and a choice of light and dark themes.",
+        },
+        chat: {
+          title: "Real-time chat app",
+          description:
+            "A full-stack chat application with authentication, session management, and real-time messaging over WebSockets.",
+        },
+        windowCleaning: {
+          title: "Fensterputzer A&G",
+          description: "A website for a local window cleaning business.",
+        },
+        robohash: {
+          title: "Robohash generator",
+          description: "An app for generating random robot avatars with Robohash.",
+        },
+        weather: {
+          title: "Weather app",
+          description: "Current weather and forecasts presented in a clear, easy-to-use interface.",
+        },
+        taskManager: {
+          title: "Task manager",
+          description: "A simple to-do app for organizing and managing tasks.",
+        },
+      },
+      projectCard: {
+        live: "Live",
+        github: "GitHub",
+        inProgress: "In progress",
+        notAvailable: "Not available",
+        statusLive: "Status: Live",
+        statusInProgress: "Status: In progress",
+        openLive: "Open live demo in a new tab",
+        openRepo: "Open GitHub repository in a new tab",
+        opensInNewTab: "(opens in a new tab)",
+        more: "+{{count}} more",
+        showMore_one: "Show {{count}} more technology",
+        showMore_other: "Show {{count}} more technologies",
+        less: "− show less",
+        showLess: "Show fewer technologies",
+      },
+      site: {
+        title: "Renat Khambazarov — Portfolio",
+        sectionTitle: "{{section}} — {{siteTitle}}",
+      },
+      footer: {
+        imprint: "Legal notice",
+        privacy: "Privacy policy",
+        links: "Legal information and contact links",
+        github: "GitHub",
+        linkedin: "LinkedIn",
+        email: "Email",
+        copyright: "© {{year}} Khambazarov",
+      },
     },
   },
 };
